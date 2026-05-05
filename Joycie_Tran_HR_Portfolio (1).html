@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tran Thi Thu (Joycie) — HR Operations Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F2EBDC;
+    --paper-deep: #EAE0CB;
+    --paper-tint: #F8F3E7;
+    --ink: #1A1F1A;
+    --ink-soft: #3A3F3A;
+    --ink-muted: #6B6960;
+    --accent: #9B3D2C;        /* terracotta */
+    --accent-deep: #6F2A1F;
+    --moss: #4A5D3A;          /* forest accent */
+    --gold: #A67C2E;
+    --rule: #C9BFA8;
+    --rule-soft: #DCD2BC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(155, 61, 44, 0.04) 0px, transparent 50%),
+      radial-gradient(circle at 85% 75%, rgba(74, 93, 58, 0.05) 0px, transparent 50%);
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 2; }
+
+  h1, h2, h3, h4, .display { font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: -0.02em; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.78em; letter-spacing: 0.02em; }
+
+  /* ================== TOP NAV ================== */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(242, 235, 220, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .topbar-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px; max-width: 1240px; margin: 0 auto;
+  }
+  .brand {
+    font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .brand .dot { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none; font-size: 14px;
+    font-weight: 500; letter-spacing: 0.01em; position: relative;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::after {
+    content: ""; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--accent); transform: scaleX(0);
+    transform-origin: right; transition: transform 0.3s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ================== HERO ================== */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: end;
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-muted); font-weight: 600;
+  }
+  .hero-meta .badge {
+    background: var(--ink); color: var(--paper-tint);
+    padding: 5px 11px; border-radius: 100px;
+    font-size: 10px; font-weight: 700;
+  }
+  .hero-meta .line { flex: 1; height: 1px; background: var(--rule); max-width: 80px; }
+
+  .kicker {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .hero h1 {
+    font-size: clamp(64px, 9.5vw, 132px);
+    line-height: 0.92;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .hero-subtitle {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.3;
+    max-width: 480px;
+  }
+
+  .hero-aside {
+    border-left: 1px solid var(--rule);
+    padding-left: 40px;
+    padding-bottom: 16px;
+  }
+  .hero-aside .label {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-muted); font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .hero-aside p {
+    font-size: 16.5px; line-height: 1.7; color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .contact-list {
+    list-style: none; margin-top: 28px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .contact-list li {
+    font-size: 13.5px; color: var(--ink-soft); display: flex; gap: 14px;
+    align-items: center;
+  }
+  .contact-list .ico {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border: 1px solid var(--rule); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 11px; font-weight: 600;
+  }
+
+  /* ================== STATS BAR ================== */
+  .stats {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin: 60px 0 0;
+    padding: 36px 0;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--paper-deep);
+  }
+  .stat { text-align: center; padding: 0 20px; border-right: 1px solid var(--rule); }
+  .stat:last-child { border-right: none; }
+  .stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px; font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+  .stat .num sup { font-size: 0.4em; vertical-align: top; margin-left: 2px; color: var(--ink); }
+  .stat .label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-muted); font-weight: 700;
+  }
+
+  /* ================== SECTION HEADERS ================== */
+  section { padding: 100px 0; }
+  .section-head {
+    display: grid; grid-template-columns: 240px 1fr; gap: 40px;
+    margin-bottom: 60px; align-items: start;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    color: var(--accent);
+    padding-top: 8px;
+  }
+  .section-num::before {
+    content: ""; display: inline-block; width: 24px; height: 1px;
+    background: var(--accent); margin-right: 12px; vertical-align: middle;
+  }
+  .section-title h2 {
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    margin-bottom: 18px;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+  }
+  .section-title h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .section-title p {
+    font-family: 'Fraunces', serif;
+    font-size: 19px; color: var(--ink-soft); line-height: 1.5;
+    max-width: 580px; font-weight: 400;
+  }
+
+  /* ================== ABOUT / CAREER OBJECTIVE ================== */
+  .pullquote {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.25;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    max-width: 980px;
+    letter-spacing: -0.02em;
+    position: relative;
+    padding-left: 80px;
+  }
+  .pullquote::before {
+    content: "“";
+    position: absolute;
+    left: 0; top: -30px;
+    font-size: 180px;
+    color: var(--accent);
+    font-weight: 400;
+    line-height: 1;
+    opacity: 0.4;
+  }
+  .pullquote em { color: var(--accent); font-style: italic; }
+  .pullquote .signature {
+    display: block;
+    margin-top: 32px;
+    font-size: 13px;
+    font-style: normal;
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  /* ================== COMPETENCIES ================== */
+  .comp-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .comp-cell {
+    background: var(--paper-tint);
+    padding: 32px 28px;
+    transition: background 0.25s ease;
+    cursor: default;
+  }
+  .comp-cell:hover { background: var(--paper-deep); }
+  .comp-cell .cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 14px; font-weight: 500;
+  }
+  .comp-cell h4 {
+    font-size: 22px; margin-bottom: 12px;
+    font-weight: 500; line-height: 1.2;
+  }
+  .comp-cell p {
+    font-size: 13.5px; color: var(--ink-soft); line-height: 1.55;
+  }
+
+  /* ================== EXPERIENCE TIMELINE ================== */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    padding: 56px 0;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--rule); }
+
+  .exp-meta .period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--accent);
+    margin-bottom: 6px; font-weight: 500;
+  }
+  .exp-meta .duration {
+    font-size: 12px; color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+  .exp-meta .tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 10px;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .exp-body h3 {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .exp-body .company {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .exp-body .company-meta {
+    font-size: 13px; color: var(--ink-muted);
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+  .highlights {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+  .highlights li {
+    padding-left: 28px;
+    position: relative;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .highlights li::before {
+    content: "→";
+    position: absolute;
+    left: 0; top: 0;
+    color: var(--accent);
+    font-weight: 600;
+    font-family: 'Fraunces', serif;
+  }
+  .highlights li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .metric-pill {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper-tint);
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0 2px;
+  }
+
+  /* ================== ACHIEVEMENTS ================== */
+  .achievements {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+  }
+  .achiev {
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 40px 36px;
+    background: var(--paper-tint);
+    position: relative;
+    transition: background 0.3s ease;
+  }
+  .achiev:hover { background: var(--paper-deep); }
+  .achiev .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .achiev .big {
+    font-family: 'Fraunces', serif;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+  .achiev .big small { font-size: 0.4em; color: var(--ink); margin-left: 4px; }
+  .achiev h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .achiev p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ================== EDUCATION & CERTS ================== */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .edu-block .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .edu-item {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-item h4 {
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .edu-item .meta {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .edu-item .year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+
+  /* ================== TOOLS ================== */
+  .tools-section {
+    background: var(--ink);
+    color: var(--paper-tint);
+    padding: 100px 0;
+    margin-top: 60px;
+  }
+  .tools-section .section-num { color: var(--paper-tint); }
+  .tools-section .section-num::before { background: var(--paper-tint); }
+  .tools-section h2 { color: var(--paper-tint); }
+  .tools-section h2 em { color: #D4905A; }
+  .tools-section .section-title p { color: rgba(242, 235, 220, 0.65); }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(242, 235, 220, 0.15);
+    border: 1px solid rgba(242, 235, 220, 0.15);
+  }
+  .tool-cell {
+    background: var(--ink);
+    padding: 32px 24px;
+    transition: background 0.3s ease;
+  }
+  .tool-cell:hover { background: rgba(242, 235, 220, 0.04); }
+  .tool-cell .cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #D4905A;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .tool-cell h4 {
+    font-size: 18px;
+    color: var(--paper-tint);
+    margin-bottom: 10px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .tool-cell p {
+    font-size: 13px;
+    color: rgba(242, 235, 220, 0.65);
+    line-height: 1.55;
+  }
+
+  /* ================== CTA / CONTACT ================== */
+  .cta {
+    padding: 140px 0 100px;
+    text-align: center;
+  }
+  .cta .kicker { margin-bottom: 24px; }
+  .cta h2 {
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 1;
+    margin-bottom: 36px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+  .cta h2 em { font-style: italic; color: var(--accent); }
+  .cta-actions {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    margin-top: 48px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.25s ease;
+    border: 1px solid var(--ink);
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--paper-tint);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .btn-ghost { color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper-tint); }
+
+  /* ================== FOOTER ================== */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+
+  /* ================== HRIS PROJECTS ================== */
+  .project-case {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 60px;
+    padding: 64px 0;
+    border-top: 1px solid var(--ink);
+  }
+  .project-case:last-of-type { border-bottom: 1px solid var(--ink); }
+
+  .project-meta {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  .project-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .project-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper-tint);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .project-title {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .project-org {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .project-role {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    margin-bottom: 28px;
+  }
+  .role-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .role-value {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .project-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .ps-item {
+    text-align: center;
+    padding: 16px 6px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+  }
+  .ps-num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .ps-lab {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .project-body {
+    display: grid;
+    gap: 40px;
+  }
+  .case-block .case-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    font-weight: 500;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .case-block p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .case-block p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .phases { display: grid; gap: 0; }
+  .phase {
+    display: grid;
+    grid-template-columns: 60px 200px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px dashed var(--rule);
+    align-items: start;
+  }
+  .phase:last-child { border-bottom: none; }
+  .phase-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    color: var(--accent);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+  .phase-title {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+    padding-top: 6px;
+  }
+  .phase-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    padding-top: 6px;
+  }
+  .module-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .module-pill {
+    display: inline-block;
+    padding: 9px 18px;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    transition: all 0.2s ease;
+  }
+  .module-pill:hover {
+    background: var(--ink);
+    color: var(--paper-tint);
+  }
+  .case-callout {
+    background: var(--ink);
+    color: var(--paper-tint);
+    padding: 28px 32px;
+    border-radius: 2px;
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+    position: relative;
+  }
+  .case-callout::before {
+    content: "✦";
+    color: #D4905A;
+    margin-right: 10px;
+    font-style: normal;
+  }
+
+  /* ================== ANIMATION ================== */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.15s; }
+  .d3 { animation-delay: 0.25s; }
+  .d4 { animation-delay: 0.35s; }
+  .d5 { animation-delay: 0.45s; }
+  .d6 { animation-delay: 0.55s; }
+
+  /* In-view reveal for scroll sections */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ================== RESPONSIVE ================== */
+  @media (max-width: 900px) {
+    .container { padding: 0 24px; }
+    .topbar-inner { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-aside { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 32px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 24px; }
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 20px; }
+    .achievements { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; gap: 48px; }
+    .tool-grid { grid-template-columns: repeat(2, 1fr); }
+    .pullquote { padding-left: 0; padding-top: 60px; font-size: 24px; }
+    .pullquote::before { left: 0; top: 0; font-size: 100px; }
+    .project-case { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+    .project-meta { position: static; }
+    .project-title { font-size: 30px; }
+    .project-stats { grid-template-columns: repeat(3, 1fr); }
+    .phase { grid-template-columns: 48px 1fr; gap: 12px; }
+    .phase-title { grid-column: 2; padding-top: 0; }
+    .phase-desc { grid-column: 2; padding-top: 0; margin-top: 4px; }
+    section { padding: 70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== TOP BAR ============== -->
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Joycie<span class="dot">.</span> Tran</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<header class="hero">
+  <div class="container">
+
+    <div class="hero-meta reveal d1">
+      <span class="badge">Available</span>
+      <span class="line"></span>
+      <span>Portfolio · 2026</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="kicker reveal d2">Human Resources Operations</div>
+        <h1 class="reveal d3">Tran Thi <em>Thu</em></h1>
+        <div class="hero-subtitle reveal d4">
+          Five years building compliant, people-first HR operations across Vietnamese SMEs and FDI organizations.
+        </div>
+      </div>
+
+      <aside class="hero-aside reveal d5">
+        <div class="label">Profile · 01</div>
+        <p>
+          HR Operations professional supporting the full employee life cycle, payroll, and compliance for organizations of 20–100+ employees. Specialized in HRIS implementation, Vietnam Labor Code 2019, and process standardization.
+        </p>
+        <ul class="contact-list">
+          <li><span class="ico">↘</span> Tan Binh District, Ho Chi Minh City</li>
+          <li><span class="ico">@</span> joycie.tran97@gmail.com</li>
+          <li><span class="ico">↳</span> +84 77 673 4167</li>
+          <li><span class="ico">in</span> linkedin.com/in/joycie-tran</li>
+        </ul>
+      </aside>
+    </div>
+
+  </div>
+</header>
+
+<!-- ============== STATS ============== -->
+<div class="container">
+  <div class="stats scroll-reveal">
+    <div class="stat">
+      <div class="num">5<sup>+</sup></div>
+      <div class="label">Years in HR Ops</div>
+    </div>
+    <div class="stat">
+      <div class="num">100<sup>+</sup></div>
+      <div class="label">Employees Supported</div>
+    </div>
+    <div class="stat">
+      <div class="num">2</div>
+      <div class="label">HRIS Implementations</div>
+    </div>
+    <div class="stat">
+      <div class="num">25<sup>%</sup></div>
+      <div class="label">Time-to-Hire Reduced</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== ABOUT ============== -->
+<section id="about">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <div class="section-num">N° 01 / About</div>
+      <div class="section-title">
+        <h2>The <em>practice</em>.</h2>
+        <p>A career objective grounded in compliance, structure, and a quiet conviction that operations are how culture is actually delivered.</p>
+      </div>
+    </div>
+
+    <blockquote class="pullquote scroll-reveal">
+      Building HR operations that are <em>compliant by design</em>, scalable through standardization, and centered on the people behind every workflow — from gross-to-net to onboarding day one.
+      <span class="signature">— Career Objective, Tran Thi Thu</span>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============== EXPERTISE / COMPETENCIES ============== -->
+<section id="expertise" style="background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <div class="section-num">N° 02 / Expertise</div>
+      <div class="section-title">
+        <h2>Core <em>competencies</em>.</h2>
+        <p>Vietnam-localized HR operations practice spanning compliance, payroll, lifecycle, and systems.</p>
+      </div>
+    </div>
+
+    <div class="comp-grid scroll-reveal">
+
+      <div class="comp-cell">
+        <div class="cat">01 / Payroll & C&B</div>
+        <h4>Gross-to-Net Payroll</h4>
+        <p>Monthly payroll cycles, allowances, PIT withholding, and statutory deductions executed in line with Vietnam Labor Code 2019.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">02 / Compliance</div>
+        <h4>BHXH / BHYT / BHTN</h4>
+        <p>Social, health, and unemployment insurance administration via BKAV Ivan with full statutory accuracy.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">03 / Tax</div>
+        <h4>Personal Income Tax (PIT)</h4>
+        <p>Monthly withholding, year-end reconciliation, dependent registration, and PIT finalization for all employee categories.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">04 / Legal</div>
+        <h4>Labor Contract Management</h4>
+        <p>Drafting, renewals, amendments, and probation evaluation aligned with the Vietnam Labor Code 2019 framework.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">05 / Systems</div>
+        <h4>HRIS Implementation</h4>
+        <p>End-to-end deployment of Hi-Bob HRIS and Workable ATS — from setup, data migration, and workflow design to user adoption.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">06 / Lifecycle</div>
+        <h4>Employee Life-Cycle</h4>
+        <p>Onboarding, personnel records, contract amendments, severance, and offboarding handled with documentation discipline.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">07 / Process</div>
+        <h4>HR SOP & Standardization</h4>
+        <p>Building and maintaining HR SOPs to deliver operational consistency across multi-branch and multi-city operations.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">08 / Acquisition</div>
+        <h4>Full-Cycle Talent Acquisition</h4>
+        <p>Sourcing, screening, interviewing, and offer management — from back-office hires to regional expansion staffing.</p>
+      </div>
+
+      <div class="comp-cell">
+        <div class="cat">09 / Performance</div>
+        <h4>Performance & Probation</h4>
+        <p>Annual appraisal cycles, salary review support, and probation evaluation advisory for line managers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== EXPERIENCE ============== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <div class="section-num">N° 03 / Experience</div>
+      <div class="section-title">
+        <h2>Selected <em>work</em>.</h2>
+        <p>Three chapters across event management, FDI insurtech, and rapid-growth ed-tech.</p>
+      </div>
+    </div>
+
+    <!-- Job 1 -->
+    <article class="exp-item scroll-reveal">
+      <div class="exp-meta">
+        <div class="period">May 2025 — Present</div>
+        <div class="duration">Current Role</div>
+        <span class="tag">Generalist</span>
+      </div>
+      <div class="exp-body">
+        <h3>HR Generalist</h3>
+        <div class="company">RI Events</div>
+        <div class="company-meta">Event Management · 20+ employees · Ho Chi Minh City</div>
+        <ul class="highlights">
+          <li><strong>Payroll & C&B —</strong> Administer monthly payroll for 20+ employees including gross-to-net calculation, allowances, PIT withholding, and Social Insurance contributions in full compliance with Vietnam Labor Code 2019.</li>
+          <li><strong>Labor Contracts —</strong> Manage <span class="metric-pill">25+</span> labor contracts, probation agreements, and renewals with <span class="metric-pill">100%</span> legal compliance; advise line managers on probation evaluation decisions.</li>
+          <li><strong>Employee Life-cycle —</strong> Oversee onboarding, personnel records, contract amendments, and offboarding with severance calculation where applicable.</li>
+          <li><strong>HR Documentation —</strong> Developed and updated Job Descriptions aligned with manpower planning; proposed HR process improvements to increase workflow efficiency.</li>
+          <li><strong>Talent Acquisition —</strong> Lead full-cycle recruitment and successfully fill <span class="metric-pill">100%</span> of requested positions within hiring manager deadlines.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Job 2 -->
+    <article class="exp-item scroll-reveal">
+      <div class="exp-meta">
+        <div class="period">Mar 2024 — May 2025</div>
+        <div class="duration">1 year 3 months</div>
+        <span class="tag">FDI · Insurtech</span>
+      </div>
+      <div class="exp-body">
+        <h3>HR Generalist</h3>
+        <div class="company">IGLOO Insurtech</div>
+        <div class="company-meta">Insurance Technology (FDI) · 50+ employees · Hanoi & HCMC</div>
+        <ul class="highlights">
+          <li><strong>HRIS Implementation — Hi-Bob.</strong> Led end-to-end implementation from system setup, data migration, and workflow configuration to go-live. Delivered training and user guides for <span class="metric-pill">50+</span> employees across two offices, achieving full adoption within <span class="metric-pill">3 months</span>.</li>
+          <li><strong>HRIS Implementation — Workable ATS.</strong> Customized and deployed Workable ATS, integrating with the recruitment workflow to reduce time-to-hire by approximately <span class="metric-pill">25%</span>.</li>
+          <li><strong>HR Compliance —</strong> Managed <span class="metric-pill">50+</span> labor contracts and complete HR documentation with <span class="metric-pill">100%</span> compliance to Vietnam Labor Code 2019 and internal audit standards.</li>
+          <li><strong>Performance & C&B —</strong> Supported annual performance appraisal cycles, salary review process, and internal engagement initiatives.</li>
+          <li><strong>Talent Acquisition —</strong> Recruited <span class="metric-pill">30+</span> employees within 12 months across both offices supporting rapid regional expansion.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Job 3 -->
+    <article class="exp-item scroll-reveal">
+      <div class="exp-meta">
+        <div class="period">May 2021 — Feb 2024</div>
+        <div class="duration">2 years 10 months</div>
+        <span class="tag">Multi-Branch Scale</span>
+      </div>
+      <div class="exp-body">
+        <h3>HR &amp; Admin Executive</h3>
+        <div class="company">Algorithmics Vietnam</div>
+        <div class="company-meta">Ed-tech · 100+ employees · Expanded from 1 to 4 branches</div>
+        <ul class="highlights">
+          <li><strong>Multi-Branch HR Operations —</strong> Oversaw HR ops across <span class="metric-pill">4 branches</span> including employment contracts, personnel files, probation evaluation, and centralized employee database during <span class="metric-pill">3×</span> workforce growth (from &lt;30 to 100+).</li>
+          <li><strong>SOP & Standardization —</strong> Developed and maintained HR SOPs and documentation systems to standardize processes across all 4 branches, ensuring operational consistency during rapid expansion.</li>
+          <li><strong>Office & Facilities —</strong> Managed facilities and office administration across 4 branches, including equipment procurement, vendor coordination, and maintenance.</li>
+          <li><strong>Talent Acquisition —</strong> Led recruitment for all back-office and operational positions, supporting timely hiring aligned with business scaling requirements.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============== HRIS PROJECTS ============== -->
+<section id="projects" style="background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <div class="section-num">N° 04 / Projects</div>
+      <div class="section-title">
+        <h2>HRIS <em>case studies</em>.</h2>
+        <p>Two end-to-end systems implementations at IGLOO Insurtech — from discovery through go-live to full adoption.</p>
+      </div>
+    </div>
+
+    <!-- Project 01: Hi-Bob HRIS -->
+    <article class="project-case scroll-reveal">
+      <div class="project-meta">
+        <div class="project-num">Case 01 / 02</div>
+        <span class="project-tag">HRIS Platform</span>
+        <h3 class="project-title">Hi-Bob HRIS<br>Implementation</h3>
+        <div class="project-org">IGLOO Insurtech · 2024</div>
+
+        <div class="project-role">
+          <div class="role-label">Role</div>
+          <div class="role-value">Implementation Lead<br>End-to-end ownership</div>
+        </div>
+
+        <div class="project-stats">
+          <div class="ps-item"><div class="ps-num">50<sup style="font-size:0.6em">+</sup></div><div class="ps-lab">Users<br>Onboarded</div></div>
+          <div class="ps-item"><div class="ps-num">2</div><div class="ps-lab">Office<br>Locations</div></div>
+          <div class="ps-item"><div class="ps-num">3<small style="font-size:0.55em"> mo</small></div><div class="ps-lab">To Full<br>Adoption</div></div>
+        </div>
+      </div>
+
+      <div class="project-body">
+
+        <div class="case-block">
+          <div class="case-label">Context · The Problem</div>
+          <p>IGLOO Insurtech needed to centralize HR operations across two offices in Hanoi and Ho Chi Minh City during a phase of regional expansion. Employee data, time-off, and organizational records were managed in disparate spreadsheets — creating reporting inconsistencies, manual reconciliation work, and limited visibility for leadership during rapid headcount growth.</p>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label">Approach · Four-Phase Rollout</div>
+          <div class="phases">
+            <div class="phase">
+              <div class="phase-num">01</div>
+              <div class="phase-title">Discovery &amp; Configuration</div>
+              <div class="phase-desc">Mapped existing HR processes, defined target workflows, and configured Hi-Bob modules to align with Vietnam-specific compliance and approval structures.</div>
+            </div>
+            <div class="phase">
+              <div class="phase-num">02</div>
+              <div class="phase-title">Data Migration</div>
+              <div class="phase-desc">Migrated employee records, contract data, leave balances, and organizational hierarchy with full data-integrity validation and a parallel-run period to catch reconciliation gaps.</div>
+            </div>
+            <div class="phase">
+              <div class="phase-num">03</div>
+              <div class="phase-title">Training &amp; Enablement</div>
+              <div class="phase-desc">Authored Vietnamese-language user guides, ran live training sessions across both offices, and supported managers through approval workflows and self-service features.</div>
+            </div>
+            <div class="phase">
+              <div class="phase-num">04</div>
+              <div class="phase-title">Go-Live &amp; Adoption</div>
+              <div class="phase-desc">Coordinated cutover, monitored adoption metrics weekly, and resolved post-launch issues to achieve full system usage within three months across all employees.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label">Modules Deployed</div>
+          <div class="module-grid">
+            <span class="module-pill">Employee Database</span>
+            <span class="module-pill">Time-Off Management</span>
+            <span class="module-pill">Org Chart</span>
+            <span class="module-pill">Approval Workflows</span>
+            <span class="module-pill">Document Repository</span>
+            <span class="module-pill">Reporting Dashboards</span>
+            <span class="module-pill">Self-Service Portal</span>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label">Outcome · The Result</div>
+          <p>Achieved <strong>full user adoption within 3 months</strong> across 50+ employees in Hanoi and HCMC. Centralized data eliminated manual reconciliation between offices, reduced spreadsheet maintenance overhead, and enabled leadership to access real-time headcount, time-off, and organizational data on demand.</p>
+        </div>
+
+        <div class="case-callout">
+          The implementation became a foundation that future HR processes — performance, C&amp;B, audit — could build on with confidence.
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Project 02: Workable ATS -->
+    <article class="project-case scroll-reveal">
+      <div class="project-meta">
+        <div class="project-num">Case 02 / 02</div>
+        <span class="project-tag">ATS Platform</span>
+        <h3 class="project-title">Workable ATS<br>Deployment</h3>
+        <div class="project-org">IGLOO Insurtech · 2024</div>
+
+        <div class="project-role">
+          <div class="role-label">Role</div>
+          <div class="role-value">Implementation Lead<br>Workflow design</div>
+        </div>
+
+        <div class="project-stats">
+          <div class="ps-item"><div class="ps-num">−25<sup style="font-size:0.6em">%</sup></div><div class="ps-lab">Time<br>To-Hire</div></div>
+          <div class="ps-item"><div class="ps-num">30<sup style="font-size:0.6em">+</sup></div><div class="ps-lab">Hires<br>In 12mo</div></div>
+          <div class="ps-item"><div class="ps-num">10<sup style="font-size:0.6em">+</sup></div><div class="ps-lab">Hiring<br>Managers</div></div>
+        </div>
+      </div>
+
+      <div class="project-body">
+
+        <div class="case-block">
+          <div class="case-label">Context · The Problem</div>
+          <p>IGLOO Insurtech entered a phase of rapid regional expansion requiring 30+ hires across product, engineering, and commercial functions. The existing recruitment process relied on email threads and spreadsheets, making candidate tracking inconsistent across hiring managers and creating unpredictable time-to-hire across roles.</p>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label">Approach · Three-Phase Rollout</div>
+          <div class="phases">
+            <div class="phase">
+              <div class="phase-num">01</div>
+              <div class="phase-title">Workflow Design</div>
+              <div class="phase-desc">Mapped the recruitment funnel from sourcing through offer, standardized stage names and SLA expectations, and aligned hiring manager touchpoints with the platform's pipeline structure.</div>
+            </div>
+            <div class="phase">
+              <div class="phase-num">02</div>
+              <div class="phase-title">Customization &amp; Integration</div>
+              <div class="phase-desc">Configured custom pipelines per role family, set up structured scorecards, automated candidate communications, and integrated the careers page for direct sourcing.</div>
+            </div>
+            <div class="phase">
+              <div class="phase-num">03</div>
+              <div class="phase-title">Hiring Manager Enablement</div>
+              <div class="phase-desc">Trained 10+ hiring managers on the ATS, defined feedback templates, and set scorecard standards to make decisions data-driven rather than impressionistic.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label">Workflow Improvements</div>
+          <div class="module-grid">
+            <span class="module-pill">Custom Pipelines</span>
+            <span class="module-pill">Structured Scorecards</span>
+            <span class="module-pill">Automated Comms</span>
+            <span class="module-pill">Careers Page</span>
+            <span class="module-pill">Hiring Reports</span>
+            <span class="module-pill">Source Tracking</span>
+            <span class="module-pill">SLA Monitoring</span>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label">Outcome · The Result</div>
+          <p>Reduced average time-to-hire by approximately <strong>25%</strong> through structured workflows and reduced manual coordination between recruiters and hiring managers. Successfully recruited <strong>30+ employees</strong> across both offices within 12 months — directly supporting the company's regional expansion targets without compromising hiring quality.</p>
+        </div>
+
+        <div class="case-callout">
+          Standardized scorecards and pipelines turned recruitment from a coordination problem into a measurable, repeatable process.
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============== ACHIEVEMENTS ============== -->
+<section id="impact" style="background: var(--paper-deep);">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <div class="section-num">N° 05 / Impact</div>
+      <div class="section-title">
+        <h2>Measurable <em>outcomes</em>.</h2>
+        <p>The numbers behind five years of HR operations work — recognition, scale, and efficiency gains.</p>
+      </div>
+    </div>
+
+    <div class="achievements scroll-reveal">
+
+      <div class="achiev">
+        <div class="num">01 / Recognition</div>
+        <div class="big">MVE<small>'22</small></div>
+        <h4>Most Valuable Employee 2022</h4>
+        <p>Awarded at Algorithmics Vietnam for outstanding contribution to company expansion and HR operational excellence.</p>
+      </div>
+
+      <div class="achiev">
+        <div class="num">02 / Systems</div>
+        <div class="big">3<small>mo</small></div>
+        <h4>Hi-Bob HRIS Full Adoption</h4>
+        <p>Successfully led implementation at IGLOO Insurtech achieving full user adoption for 50+ employees across two cities within three months.</p>
+      </div>
+
+      <div class="achiev">
+        <div class="num">03 / Efficiency</div>
+        <div class="big">−25<small>%</small></div>
+        <h4>Time-to-Hire Reduction</h4>
+        <p>Reduced recruitment cycle time through Workable ATS implementation and end-to-end workflow optimization.</p>
+      </div>
+
+      <div class="achiev">
+        <div class="num">04 / Scale</div>
+        <div class="big">1→4</div>
+        <h4>Branch Network Growth</h4>
+        <p>Supported company growth from 1 to 4 branches and 30 to 100+ employees at Algorithmics Vietnam within three years through standardized HR SOPs.</p>
+      </div>
+
+      <div class="achiev">
+        <div class="num">05 / Delivery</div>
+        <div class="big">100<small>%</small></div>
+        <h4>On-Time Hiring Fulfillment</h4>
+        <p>Maintained perfect closing rate at RI Events, fulfilling all requested positions within management deadlines.</p>
+      </div>
+
+      <div class="achiev">
+        <div class="num">06 / Compliance</div>
+        <div class="big">75<small>+</small></div>
+        <h4>Contracts Managed Compliantly</h4>
+        <p>Combined labor contracts managed across IGLOO and RI Events with 100% legal compliance under Vietnam Labor Code 2019.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== EDUCATION & CERTS ============== -->
+<section>
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <div class="section-num">N° 06 / Credentials</div>
+      <div class="section-title">
+        <h2>Education &amp; <em>certifications</em>.</h2>
+        <p>Foundations in accounting, layered with specialist HR certifications.</p>
+      </div>
+    </div>
+
+    <div class="edu-grid scroll-reveal">
+      <div class="edu-block">
+        <div class="label">Education</div>
+        <div class="edu-item">
+          <h4>University of Economics Ho Chi Minh City (UEH)</h4>
+          <div class="meta">Bachelor's Degree in Accounting</div>
+          <div class="year">2015 — 2019</div>
+        </div>
+      </div>
+
+      <div class="edu-block">
+        <div class="label">Certifications</div>
+        <div class="edu-item">
+          <h4>Human Resource Management</h4>
+          <div class="meta">GEC — Global Educational Center</div>
+          <div class="year">2022</div>
+        </div>
+        <div class="edu-item">
+          <h4>Payroll — Certificate of Completion</h4>
+          <div class="meta">BMG Training</div>
+          <div class="year">2022</div>
+        </div>
+        <div class="edu-item">
+          <h4>Compensation &amp; Benefits — Certificate of Completion</h4>
+          <div class="meta">BMG Training</div>
+          <div class="year">2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TOOLS ============== -->
+<section class="tools-section">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <div class="section-num">N° 07 / Toolkit</div>
+      <div class="section-title">
+        <h2>Technical <em>stack</em>.</h2>
+        <p>The platforms and systems that power day-to-day HR operations.</p>
+      </div>
+    </div>
+
+    <div class="tool-grid scroll-reveal">
+      <div class="tool-cell">
+        <div class="cat">HRIS</div>
+        <h4>Hi-Bob</h4>
+        <p>Implemented &amp; administered end-to-end at IGLOO Insurtech.</p>
+      </div>
+      <div class="tool-cell">
+        <div class="cat">ATS</div>
+        <h4>Workable</h4>
+        <p>Customized &amp; deployed for full-cycle recruitment workflow.</p>
+      </div>
+      <div class="tool-cell">
+        <div class="cat">Statutory</div>
+        <h4>BKAV Ivan</h4>
+        <p>Social, health &amp; unemployment insurance e-filing.</p>
+      </div>
+      <div class="tool-cell">
+        <div class="cat">Productivity</div>
+        <h4>Microsoft Office &amp; Google Workspace</h4>
+        <p>Daily operations, reporting, and document management.</p>
+      </div>
+      <div class="tool-cell">
+        <div class="cat">AI Tools</div>
+        <h4>Claude · ChatGPT · Gemini · NotebookLM</h4>
+        <p>Process documentation, policy drafting, and research workflows.</p>
+      </div>
+      <div class="tool-cell">
+        <div class="cat">Languages</div>
+        <h4>Vietnamese · English</h4>
+        <p>Native Vietnamese; conversational professional English.</p>
+      </div>
+      <div class="tool-cell">
+        <div class="cat">Frameworks</div>
+        <h4>Vietnam Labor Code 2019</h4>
+        <p>Day-to-day compliance reference and advisory framework.</p>
+      </div>
+      <div class="tool-cell">
+        <div class="cat">Methodology</div>
+        <h4>SOP-Driven Operations</h4>
+        <p>Process documentation and standardization across multi-branch teams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA / CONTACT ============== -->
+<section id="contact" class="cta">
+  <div class="container">
+    <div class="kicker scroll-reveal">Let's build something compliant &amp; human</div>
+    <h2 class="scroll-reveal">Let's <em>connect</em>.</h2>
+    <p style="font-family: 'Fraunces', serif; font-size: 22px; color: var(--ink-soft); max-width: 620px; margin: 0 auto;" class="scroll-reveal">
+      Open to HR Operations roles where compliance, structure, and people-first thinking matter equally.
+    </p>
+    <div class="cta-actions scroll-reveal">
+      <a href="mailto:joycie.tran97@gmail.com" class="btn btn-primary">
+        Send an email →
+      </a>
+      <a href="tel:+84776734167" class="btn btn-ghost">
+        +84 77 673 4167
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>© 2026 Tran Thi Thu (Joycie). HR Operations Portfolio.</div>
+      <div class="mono">Designed with intent · Tan Binh, HCMC</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav active states (optional polish)
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      // smooth scroll handled by html scroll-behavior
+    });
+  });
+</script>
+
+</body>
+</html>
